@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo: Selección de Ubicación - Fundación Caracas Inteligente</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .contenedor-ejemplo {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 1000px;
+            overflow: hidden;
+        }
+        
+        .header-ejemplo {
+            background: linear-gradient(135deg, #004a99 0%, #4fb6e7 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header-ejemplo h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .header-ejemplo p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .body-ejemplo {
+            padding: 40px;
+        }
+        
+        .seccion-demo {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .seccion-demo h2 {
+            color: #004a99;
+            margin-bottom: 25px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4fb6e7;
+        }
+        
+        .grupo-campo {
+            margin-bottom: 25px;
+        }
+        
+        .grupo-campo label {
+            display: block;
+            font-weight: 600;
+            color: #004a99;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .grupo-campo label i {
+            margin-right: 10px;
+            color: #4fb6e7;
+        }
+        
+        .campo-requerido {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .campo-select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .campo-select:focus {
+            outline: none;
+            border-color: #4fb6e7;
+            box-shadow: 0 0 0 3px rgba(79, 182, 231, 0.2);
+        }
+        
+        .campo-select option {
+            padding: 10px;
+            font-size: 15px;
+        }
+        
+        .campo-select option[value=""] {
+            color: #6c757d;
+            font-style: italic;
+        }
+        
+        .ruta-seleccionada {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .ruta-seleccionada.mostrar {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .ruta-seleccionada h4 {
+            color: #155724;
+            margin-bottom: 8px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ruta-texto {
+            color: #0c5460;
+            font-weight: 500;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .explicacion {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .explicacion h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .explicacion p {
+            color: #856404;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .explicacion ul {
+            color: #856404;
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .explicacion li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .footer-ejemplo {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 2px solid #e9ecef;
+            color: #6c757d;
+            font-size: 14px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .icono-nivel-1 { color: #004a99; }
+        .icono-nivel-2 { color: #4fb6e7; }
+        .icono-nivel-3 { color: #28a745; }
+        .icono-nivel-4 { color: #ffc107; }
+        .icono-nivel-5 { color: #dc3545; }
+        
+        .indentacion {
+            display: inline-block;
+            width: 20px;
+            margin-right: 5px;
+        }
+        
+        .indentacion.nivel-2 { width: 40px; }
+        .indentacion.nivel-3 { width: 60px; }
+        .indentacion.nivel-4 { width: 80px; }
+        .indentacion.nivel-5 { width: 100px; }
+    </style>
+</head>
+<body>
+    <div class="contenedor-ejemplo">
+        <div class="header-ejemplo">
+            <h1>
+                <i class="fas fa-sitemap"></i>
+                Ejemplo: Selección de Ubicación del Bien
+            </h1>
+            <p>Simulación de cómo se vería la estructura organizacional en el sistema SIATIC</p>
+        </div>
+        
+        <div class="body-ejemplo">
+            <div class="seccion-demo">
+                <h2><i class="fas fa-building"></i> Selección de Ubicación del Bien</h2>
+                
+                <div class="grupo-campo">
+                    <label>
+                        <i class="fas fa-layer-group"></i>
+                        <span class="campo-requerido">*</span> Nivel 1: Organización Principal
+                    </label>
+                    <select id="sel_organizacion" class="campo-select" onchange="cargarUnidadesDeOrganizacion(this.value)">
+                        <option value="">-- Seleccione Organización --</option>
+                        <option value="1">🏛️ Fundación Caracas Inteligente</option>
+                        <option value="2">💼 OTIC - Oficina de Tecnología de la Información y Comunicación</option>
+                    </select>
+                </div>
+                
+                <div class="grupo-campo">
+                    <label>
+                        <i class="fas fa-sitemap"></i>
+                        <span class="campo-requerido">*</span> Nivel 2: Unidad / Dirección
+                    </label>
+                    <select id="sel_unidad" class="campo-select" onchange="mostrarRutaSeleccionada(this.value)" style="display: none;">
+                        <option value="">-- Seleccione Unidad / Dirección --</option>
+                    </select>
+                </div>
+                
+                <div id="ruta_seleccionada" class="ruta-seleccionada">
+                    <h4><i class="fas fa-map-marker-alt"></i> Ubicación Seleccionada:</h4>
+                    <div id="ruta_texto" class="ruta-texto"></div>
+                </div>
+            </div>
+            
+            <div class="explicacion">
+                <h3><i class="fas fa-info-circle"></i> Cómo funcionaría en el sistema real:</h3>
+                <p>Este es un ejemplo visual de cómo se mostraría la estructura organizacional completa de la Fundación Caracas Inteligente al momento de registrar un bien.</p>
+                
+                <p><strong>Flujo de selección:</strong></p>
+                <ul>
+                    <li><strong>Paso 1:</strong> Seleccionar la organización principal (Fundación Caracas Inteligente o OTIC)</li>
+                    <li><strong>Paso 2:</strong> Seleccionar la unidad específica dentro de la estructura jerárquica</li>
+                    <li><strong>Resultado:</strong> El sistema muestra la ruta completa de la ubicación seleccionada</li>
+                </ul>
+                
+                <p><strong>Estructura completa disponible:</strong> Todos los niveles del organigrama (Consejo Directivo, Presidencia, Direcciones, Divisiones, etc.) estarían disponibles para selección.</p>
+            </div>
+        </div>
+        
+        <div class="footer-ejemplo">
+            <p><i class="fas fa-code"></i> Ejemplo creado para mostrar la implementación visual de la estructura organizacional</p>
+            <p><strong>Fundación Caracas Inteligente</strong> | Sistema SIATIC | Mayo 2026</p>
+        </div>
+    </div>
+
+    <script>
+        // Datos REALES de la estructura organizacional según el sistema SIATIC
+        const estructuraOrganizacional = {
+            // Fundación Caracas Inteligente (estructura completa del organigrama)
+            "1": {
+                nombre: "🏛️ Fundación Caracas Inteligente",
+                unidades: [
+                    { id: "1.1", nombre: "📋 Consejo Directivo", nivel: 1 },
+                    { id: "1.2", nombre: "🔍 Auditoría Interna", nivel: 1 },
+                    { id: "1.3", nombre: "👑 Presidencia", nivel: 1 },
+                    { id: "1.4", nombre: "📊 Dirección General", nivel: 1 },
+                    { id: "1.5", nombre: "📢 Oficina de Gestión Comunicacional", nivel: 1 },
+                    { id: "1.6", nombre: "⚖️ Oficina de Consultoría Jurídica", nivel: 1 },
+                    { id: "1.7", nombre: "👥 Oficina de Gestión Humana", nivel: 1 },
+                    { id: "1.8", nombre: "📈 Oficina de Planificación y Presupuesto", nivel: 1 },
+                    { id: "1.9", nombre: "💻 Oficina de Tecnología de la Información y Comunicación (OTIC)", nivel: 1 },
+                    { id: "1.10", nombre: "🏢 Oficina de Gestión Administrativa", nivel: 1 },
+                    { id: "1.11", nombre: "🔬 Dirección de Investigaciones Desarrollo e Innovación", nivel: 1 },
+                    { id: "1.12", nombre: "🚀 Dirección Servicios de Tecnología, Ciencia e Innovación", nivel: 1 },
+                    { id: "1.13", nombre: "📋 Dirección de Gestión de Proyectos y Control de Resultados", nivel: 1 },
+                    { id: "1.14", nombre: "🔧 Dirección de Operaciones e Infraestructura Tecnológica", nivel: 1 }
+                ]
+            },
+            
+            // OTIC - Estructura REAL según el sistema SIATIC
+            "2": {
+                nombre: "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación",
+                unidades: [
+                    // Direcciones de OTIC (nivel 2)
+                    { id: "2.1", nombre: "� Dirección de Ingeniería de Software", nivel: 1 },
+                    { id: "2.2", nombre: "� Dirección de Comunicaciones", nivel: 1 },
+                    { id: "2.3", nombre: "�️ Dirección de Soporte al Usuario", nivel: 1 }
+                ]
+            }
+        };
+        
+        // Sub-unidades para mostrar jerarquía completa
+        const subUnidades = {
+            // Sub-unidades de Dirección General
+            "1.4": [
+                { id: "1.4.1", nombre: "📄 División de Gestión Documental", nivel: 2 },
+                { id: "1.4.2", nombre: "📋 División de Seguimiento y Gestión Institucional", nivel: 2 }
+            ],
+            
+            // Sub-unidades de Oficina de Gestión Comunicacional
+            "1.5": [
+                { id: "1.5.1", nombre: "🤝 División de Relaciones Públicas y Protocolo", nivel: 2 },
+                { id: "1.5.2", nombre: "📰 División de Prensa y Redes Sociales", nivel: 2 }
+            ],
+            
+            // Sub-unidades de Oficina de Consultoría Jurídica
+            "1.6": [
+                { id: "1.6.1", nombre: "📝 División de Elaboración de Documentos o Instrumentos Jurídicos", nivel: 2 },
+                { id: "1.6.2", nombre: "⚖️ División de Representación y Seguimiento de Asuntos Legales, Judiciales y Extrajudiciales", nivel: 2 }
+            ],
+            
+            // Sub-unidades de Oficina de Gestión Humana
+            "1.7": [
+                { id: "1.7.1", nombre: "👤 División de Administración de Personal", nivel: 2 },
+                { id: "1.7.2", nombre: "❤️ División de Bienestar Social", nivel: 2 },
+                { id: "1.7.3", nombre: "💰 División de Nómina y Pasivos Laborales", nivel: 2 }
+            ],
+            
+            // Sub-unidades de Oficina de Planificación y Presupuesto
+            "1.8": [
+                { id: "1.8.1", nombre: "📊 División de Planificación y Control de Gestión", nivel: 2 },
+                { id: "1.8.2", nombre: "💵 División de Presupuesto", nivel: 2 },
+                { id: "1.8.3", nombre: "📋 División de Organización y Métodos", nivel: 2 }
+            ],
+            
+            // Sub-unidades de OTIC - Estructura REAL según el sistema
+            "2.1": [  // Dirección de Ingeniería de Software
+                { id: "2.1.1", nombre: "📚 Unidad de Documentación e Información", nivel: 2 },
+                { id: "2.1.2", nombre: "🌐 Unidad de Aplicaciones Web/Móviles", nivel: 2 },
+                { id: "2.1.3", nombre: "🗄️ Unidad de Base de Datos", nivel: 2 }
+            ],
+            
+            "2.2": [  // Dirección de Comunicaciones
+                { id: "2.2.1", nombre: "🔌 Unidad de Redes", nivel: 2 },
+                { id: "2.2.2", nombre: "🖥️ Unidad de Servidores", nivel: 2 }
+            ],
+            
+            "2.3": [  // Dirección de Soporte al Usuario
+                { id: "2.3.1", nombre: "💻 Sistema SIATIC", nivel: 2 },
+                { id: "2.3.2", nombre: "🔧 Soporte Técnico", nivel: 2 }
+            ],
+            
+            // Sub-unidades de Oficina de Gestión Administrativa
+            "1.10": [
+                { id: "1.10.1", nombre: "💰 División de Tesorería", nivel: 2 },
+                { id: "1.10.2", nombre: "📒 División de Contabilidad", nivel: 2 },
+                { id: "1.10.3", nombre: "🛒 División de Compras", nivel: 2 },
+                { id: "1.10.4", nombre: "🏛️ División de Bienes Públicos", nivel: 2 },
+                { id: "1.10.5", nombre: "🔧 División de Servicios Generales", nivel: 2 },
+                { id: "1.10.6", nombre: "📦 División de Almacén", nivel: 2 }
+            ],
+            
+            // Sub-unidades de Dirección de Investigaciones Desarrollo e Innovación
+            "1.11": [
+                { id: "1.11.1", nombre: "🔍 División de Investigación y Diagnóstico", nivel: 2 },
+                { id: "1.11.2", nombre: "⚙️ División de Desarrollo y Prototipado", nivel: 2 }
+            ],
+            
+            // Sub-unidades de Dirección Servicios de Tecnología, Ciencia e Innovación
+            "1.12": [
+                { id: "1.12.1", nombre: "📈 División de Inteligencia Comercial y Ventas", nivel: 2 },
+                { id: "1.12.2", nombre: "📑 División de administración de contratos y gestión legal", nivel: 2 },
+                { id: "1.12.3", nombre: "💳 División de Ingresos y Cartera", nivel: 2 }
+            ],
+            
+            // Sub-unidades de Dirección de Gestión de Proyectos y Control de Resultados
+            "1.13": [
+                { id: "1.13.1", nombre: "📚 División de Metodología y Capacitación Tecnológica", nivel: 2 },
+                { id: "1.13.2", nombre: "📊 División de Seguimiento y Reporte", nivel: 2 },
+                { id: "1.13.3", nombre: "🚀 División de Ejecución de Proyectos", nivel: 2 }
+            ],
+            
+            // Sub-unidades de Dirección de Operaciones e Infraestructura Tecnológica
+            "1.14": [
+                { id: "1.14.1", nombre: "💻 División de Análisis, Diseño y Desarrollo de Sistemas", nivel: 2 },
+                { id: "1.14.2", nombre: "📡 División de Telecomunicaciones y Conectividad", nivel: 2 }
+            ]
+        };
+        
+        // Rutas completas para mostrar
+        const rutasCompletas = {
+            "1": "🏛️ Fundación Caracas Inteligente",
+            "2": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación",
+            "1.1": "🏛️ Fundación Caracas Inteligente → 📋 Consejo Directivo",
+            "1.2": "🏛️ Fundación Caracas Inteligente → 🔍 Auditoría Interna",
+            "1.3": "🏛️ Fundación Caracas Inteligente → 👑 Presidencia",
+            "1.4": "🏛️ Fundación Caracas Inteligente → 📊 Dirección General",
+            "1.4.1": "🏛️ Fundación Caracas Inteligente → 📊 Dirección General → 📄 División de Gestión Documental",
+            "1.4.2": "🏛️ Fundación Caracas Inteligente → 📊 Dirección General → 📋 División de Seguimiento y Gestión Institucional",
+            "1.5": "🏛️ Fundación Caracas Inteligente → 📢 Oficina de Gestión Comunicacional",
+            "1.5.1": "🏛️ Fundación Caracas Inteligente → 📢 Oficina de Gestión Comunicacional → 🤝 División de Relaciones Públicas y Protocolo",
+            "1.5.2": "🏛️ Fundación Caracas Inteligente → 📢 Oficina de Gestión Comunicacional → 📰 División de Prensa y Redes Sociales",
+            "1.6": "🏛️ Fundación Caracas Inteligente → ⚖️ Oficina de Consultoría Jurídica",
+            "1.6.1": "🏛️ Fundación Caracas Inteligente → ⚖️ Oficina de Consultoría Jurídica → 📝 División de Elaboración de Documentos o Instrumentos Jurídicos",
+            "1.6.2": "🏛️ Fundación Caracas Inteligente → ⚖️ Oficina de Consultoría Jurídica → ⚖️ División de Representación y Seguimiento de Asuntos Legales, Judiciales y Extrajudiciales",
+            "1.7": "🏛️ Fundación Caracas Inteligente → 👥 Oficina de Gestión Humana",
+            "1.7.1": "🏛️ Fundación Caracas Inteligente → 👥 Oficina de Gestión Humana → 👤 División de Administración de Personal",
+            "1.7.2": "🏛️ Fundación Caracas Inteligente → 👥 Oficina de Gestión Humana → ❤️ División de Bienestar Social",
+            "1.7.3": "🏛️ Fundación Caracas Inteligente → 👥 Oficina de Gestión Humana → 💰 División de Nómina y Pasivos Laborales",
+            "1.8": "🏛️ Fundación Caracas Inteligente → 📈 Oficina de Planificación y Presupuesto",
+            "1.8.1": "🏛️ Fundación Caracas Inteligente → 📈 Oficina de Planificación y Presupuesto → 📊 División de Planificación y Control de Gestión",
+            "1.8.2": "🏛️ Fundación Caracas Inteligente → 📈 Oficina de Planificación y Presupuesto → 💵 División de Presupuesto",
+            "1.8.3": "🏛️ Fundación Caracas Inteligente → 📈 Oficina de Planificación y Presupuesto → 📋 División de Organización y Métodos",
+            "1.9": "🏛️ Fundación Caracas Inteligente → 💻 Oficina de Tecnología de la Información y Comunicación (OTIC)",
+            "1.10": "🏛️ Fundación Caracas Inteligente → 🏢 Oficina de Gestión Administrativa",
+            "1.10.1": "🏛️ Fundación Caracas Inteligente → 🏢 Oficina de Gestión Administrativa → 💰 División de Tesorería",
+            "1.10.2": "🏛️ Fundación Caracas Inteligente → 🏢 Oficina de Gestión Administrativa → 📒 División de Contabilidad",
+            "1.10.3": "🏛️ Fundación Caracas Inteligente → 🏢 Oficina de Gestión Administrativa → 🛒 División de Compras",
+            "1.10.4": "🏛️ Fundación Caracas Inteligente → 🏢 Oficina de Gestión Administrativa → 🏛️ División de Bienes Públicos",
+            "1.10.5": "🏛️ Fundación Caracas Inteligente → 🏢 Oficina de Gestión Administrativa → 🔧 División de Servicios Generales",
+            "1.10.6": "🏛️ Fundación Caracas Inteligente → 🏢 Oficina de Gestión Administrativa → 📦 División de Almacén",
+            "1.11": "🏛️ Fundación Caracas Inteligente → 🔬 Dirección de Investigaciones Desarrollo e Innovación",
+            "1.11.1": "🏛️ Fundación Caracas Inteligente → 🔬 Dirección de Investigaciones Desarrollo e Innovación → 🔍 División de Investigación y Diagnóstico",
+            "1.11.2": "🏛️ Fundación Caracas Inteligente → 🔬 Dirección de Investigaciones Desarrollo e Innovación → ⚙️ División de Desarrollo y Prototipado",
+            "1.12": "🏛️ Fundación Caracas Inteligente → 🚀 Dirección Servicios de Tecnología, Ciencia e Innovación",
+            "1.12.1": "🏛️ Fundación Caracas Inteligente → 🚀 Dirección Servicios de Tecnología, Ciencia e Innovación → 📈 División de Inteligencia Comercial y Ventas",
+            "1.12.2": "🏛️ Fundación Caracas Inteligente → 🚀 Dirección Servicios de Tecnología, Ciencia e Innovación → 📑 División de administración de contratos y gestión legal",
+            "1.12.3": "🏛️ Fundación Caracas Inteligente → 🚀 Dirección Servicios de Tecnología, Ciencia e Innovación → 💳 División de Ingresos y Cartera",
+            "1.13": "🏛️ Fundación Caracas Inteligente → 📋 Dirección de Gestión de Proyectos y Control de Resultados",
+            "1.13.1": "🏛️ Fundación Caracas Inteligente → 📋 Dirección de Gestión de Proyectos y Control de Resultados → 📚 División de Metodología y Capacitación Tecnológica",
+            "1.13.2": "🏛️ Fundación Caracas Inteligente → 📋 Dirección de Gestión de Proyectos y Control de Resultados → 📊 División de Seguimiento y Reporte",
+            "1.13.3": "🏛️ Fundación Caracas Inteligente → 📋 Dirección de Gestión de Proyectos y Control de Resultados → 🚀 División de Ejecución de Proyectos",
+            "1.14": "🏛️ Fundación Caracas Inteligente → 🔧 Dirección de Operaciones e Infraestructura Tecnológica",
+            "1.14.1": "🏛️ Fundación Caracas Inteligente → 🔧 Dirección de Operaciones e Infraestructura Tecnológica → 💻 División de Análisis, Diseño y Desarrollo de Sistemas",
+            "1.14.2": "🏛️ Fundación Caracas Inteligente → 🔧 Dirección de Operaciones e Infraestructura Tecnológica → 📡 División de Telecomunicaciones y Conectividad",
+            
+            // Rutas REALES de OTIC según el sistema SIATIC
+            "2.1": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → � Dirección de Ingeniería de Software",
+            "2.1.1": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → 💻 Dirección de Ingeniería de Software → 📚 Unidad de Documentación e Información",
+            "2.1.2": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → 💻 Dirección de Ingeniería de Software → 🌐 Unidad de Aplicaciones Web/Móviles",
+            "2.1.3": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → 💻 Dirección de Ingeniería de Software → 🗄️ Unidad de Base de Datos",
+            
+            "2.2": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → 📡 Dirección de Comunicaciones",
+            "2.2.1": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → 📡 Dirección de Comunicaciones → 🔌 Unidad de Redes",
+            "2.2.2": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → 📡 Dirección de Comunicaciones → �️ Unidad de Servidores",
+            
+            "2.3": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → 🛠️ Dirección de Soporte al Usuario",
+            "2.3.1": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → �️ Dirección de Soporte al Usuario → 💻 Sistema SIATIC",
+            "2.3.2": "💼 OTIC - Oficina de Tecnologías de la Información y la Comunicación → 🛠️ Dirección de Soporte al Usuario → 🔧 Soporte Técnico"
+        };
+        
+        function cargarUnidadesDeOrganizacion(idOrganizacion) {
+            const selUnidad = document.getElementById('sel_unidad');
+            const rutaSeleccionada = document.getElementById('ruta_seleccionada');
+            
+            // Ocultar ruta anterior
+            rutaSeleccionada.classList.remove('mostrar');
+            
+            if (!idOrganizacion) {
+                selUnidad.style.display = 'none';
+                selUnidad.innerHTML = '<option value="">-- Seleccione Unidad / Dirección --</option>';
+                return;
+            }
+            
+            const organizacion = estructuraOrganizacional[idOrganizacion];
+            selUnidad.style.display = 'block';
+            selUnidad.innerHTML = '<option value="">-- Seleccione Unidad / Dirección --</option>';
+            
+            // Agregar la organización principal como opción
+            selUnidad.innerHTML += `<option value="${idOrganizacion}">${organizacion.nombre}</option>`;
+            
+            // Agregar todas las unidades principales
+            organizacion.unidades.forEach(unidad => {
+                const indentacion = '　'.repeat(unidad.nivel - 1);
+                const icono = unidad.nivel === 1 ? '📂' : '📄';
+                selUnidad.innerHTML += `<option value="${unidad.id}">${indentacion}${icono} ${unidad.nombre}</option>`;
+            });
+            
+            // Agregar sub-unidades si existen
+            organizacion.unidades.forEach(unidad => {
+                if (subUnidades[unidad.id]) {
+                    subUnidades[unidad.id].forEach(subUnidad => {
+                        const indentacion = '　'.repeat(subUnidad.nivel);
+                        const icono = '📄';
+                        selUnidad.innerHTML += `<option value="${subUnidad.id}">${indentacion}${icono} ${subUnidad.nombre}</option>`;
+                    });
+                }
+            });
+        }
+        
+        function mostrarRutaSeleccionada(idUnidad) {
+            const rutaSeleccionada = document.getElementById('ruta_seleccionada');
+            const rutaTexto = document.getElementById('ruta_texto');
+            
+            if (!idUnidad) {
+                rutaSeleccionada.classList.remove('mostrar');
+                return;
+            }
+            
+            if (rutasCompletas[idUnidad]) {
+                rutaTexto.textContent = rutasCompletas[idUnidad];
+                rutaSeleccionada.classList.add('mostrar');
+            } else {
+                rutaTexto.textContent = "Ruta no disponible";
+                rutaSeleccionada.classList.add('mostrar');
+            }
+        }
+        
+        // Inicializar con un ejemplo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simular selección de Fundación Caracas Inteligente
+            setTimeout(() => {
+                document.getElementById('sel_organizacion').value = "1";
+                cargarUnidadesDeOrganizacion("1");
+                
+                // Simular selección de una unidad después de 1 segundo
+                setTimeout(() => {
+                    document.getElementById('sel_unidad').value = "1.14.1";
+                    mostrarRutaSeleccionada("1.14.1");
+                }, 1000);
+            }, 500);
+        });
+    </script>
+</body>
+</html>
